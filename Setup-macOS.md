@@ -36,12 +36,12 @@ From the repo root:
 ```
 
 This drops you into an interactive `bash` shell inside the container,
-with the repo mounted at `/work`. `exit` returns you to your host shell.
+with the repo mounted at `/foss/designs` (the image's own default working dir). `exit` returns you to your host shell.
 
 Under the hood, this runs:
 
 ```sh
-docker run --rm -it -v "$(pwd)":/work -w /work hpretl/iic-osic-tools:2026.08 --skip bash
+docker run --rm -it -v "$(pwd)":/foss/designs -w /foss/designs hpretl/iic-osic-tools:2026.08 --skip bash
 ```
 
 The `--skip` flag is required — without it, the image's default
